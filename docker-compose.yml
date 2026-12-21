@@ -1,0 +1,21 @@
+services:
+  postgres:
+    image: postgres:16
+    container_name: skillproof-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-skillproof}
+      POSTGRES_USER: ${POSTGRES_USER:-skillproof}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-skillproof-local}
+    ports:
+      - "5432:5432"
+    volumes:
+      - skillproof_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-skillproof} -d ${POSTGRES_DB:-skillproof}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  skillproof_pgdata:

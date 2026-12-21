@@ -1,0 +1,29 @@
+server:
+  port: ${PORT:8080}
+  error:
+    include-message: always
+spring:
+  datasource:
+    url: ${DATABASE_URL:jdbc:postgresql://localhost:5432/skillproof}
+    username: ${DB_USERNAME:skillproof}
+    password: ${DB_PASSWORD:skillproof-local}
+  jpa:
+    hibernate:
+      ddl-auto: update
+    open-in-view: false
+    properties:
+      hibernate:
+        format_sql: true
+  jackson:
+    default-property-inclusion: non_null
+app:
+  jwt:
+    secret: ${JWT_SECRET:local-development-secret-change-this-32-characters}
+    expiration-ms: 86400000
+  cors:
+    origins: ${APP_CORS_ORIGINS:http://localhost:5173}
+  gemini:
+    api-key: ${GEMINI_API_KEY:}
+  judge0:
+    api-url: ${JUDGE0_API_URL:}
+    api-key: ${JUDGE0_API_KEY:}
